@@ -10,7 +10,7 @@
 [![Contributions](https://img.shields.io/badge/Contributions-welcome-16a34a)](#contributing)
 [![Models](https://img.shields.io/badge/Models-228-7c3aed)](#dna-foundation-models)
 [![Pretraining Datasets](https://img.shields.io/badge/Pretraining_Datasets-169-0f766e)](#pretraining-corpora)
-[![Benchmarks](https://img.shields.io/badge/Benchmarks-205-db2777)](#benchmarks-and-evaluation)
+[![Benchmarks](https://img.shields.io/badge/Benchmarks-206-db2777)](#benchmarks-and-evaluation)
 
 **A curated resource for DNA foundation models, genomic pretraining corpora, and evaluation benchmarks.**
 
@@ -25,11 +25,13 @@ This repository collects links and metadata for **DNA Foundation Models (DNAFMs)
 
 ## News
 
-**Current status (2026-12-09): 228 models, 169 pretraining corpora, and 205 benchmarks.** All dated catalogue changes are recorded in the [Detailed update history](#detailed-update-history) below.
+**Current status (2026-12-09): 228 models, 169 pretraining corpora, and 206 benchmarks.** All dated catalogue changes are recorded in the [Detailed update history](#detailed-update-history) below.
 
 <a id="detailed-update-history"></a>
 <details>
 <summary>Detailed update history</summary>
+
+- **[2026-12-09, follow-up]** Added the October [plant DNA model interpretability benchmark](https://doi.org/10.1016/j.compbiolchem.2026.109438). Its six tasks use chromosome-based splits and composition controls to test which signals three plant models retain. This brings the catalogue to 228 models, 169 pretraining corpora, and 206 benchmarks.
 
 - **[2026-12-09]** Added [NucEngram](https://arxiv.org/abs/2612.08990v1), newly listed on December 8, with four Apache-2.0-declared [Hub variants at `ad5b35f`](https://huggingface.co/FreakingPotato/NucEngram/tree/ad5b35f1be92bd968e269b6346c07346428339b1). Verified the card, base configuration and four checkpoint file entries; the paper-linked GitHub repository returns 404, so training scripts and per-run records remain unverified. It reuses GRCh38 and existing NT/GUE/Genomic Benchmarks evaluations, adding no corpus or benchmark. Updated RAGenome with its [no-retrieval control at `42a6a3f`](https://huggingface.co/dnafm/168M_norag_ctx4096_step51000/tree/42a6a3fd0d35ff1bb9ebbd6db7bfb2a9ae6c9e6f): this 4,096-bp step-51,000 checkpoint is explicitly unbenchmarked. Screened two December 8 [arXiv genomics entries](https://arxiv.org/list/q-bio.GN/recent), all 51 returned [bioRxiv December 8–9 records](https://api.biorxiv.org/details/biorxiv/2026-12-08/2026-12-09/0/json), targeted public GitHub/web searches and ten recent DNA-named models / ten genome-named datasets on Hugging Face. KQE-FM is single-cell work; the GenomeSpy dataset is a model-metadata catalogue, and DNA-50M remains a template card. No bulk weight download, model execution or numerical replay was performed. Totals: **228 models, 169 corpora, and 205 benchmarks**.
 
@@ -687,6 +689,7 @@ The table below lists representative benchmarks and evaluation resources for gen
 
 | Benchmark | Year | Task type | Input length | Links |
 | --- | --- | --- | --- | --- |
+| Plant DNA model interpretability benchmark | 2026.10 | Six tasks across 80,000 genomic windows split by chromosome. Compares Plant-DnaGemma, Plant DNABERT and AgroNT using probes, GC-matched controls, motif analysis and block ablations. | 1,024 nt in the main analysis | [Paper](https://doi.org/10.1016/j.compbiolchem.2026.109438)<br>[Code](https://github.com/Biodyn-AI/aido-mechinterp)<br>[Archived data and weights](https://doi.org/10.5281/zenodo.21926046) |
 | Plant gLM scale-resolved diagnostics | 2026.12 | Paper-described evaluation of GPN, PlantCaduceus and AgroNT, with selected PlantCAD2 / grass-GPN comparisons, across sequence grammar, molecular consequence and trait association in rice, Arabidopsis and maize. Includes frozen probes, variant scoring, chromatin enrichment and genotype-control comparisons; sequence-level signals do not establish common-trait prediction utility. | Model-dependent; breeding-scale panels | 📄 [Paper v1](https://arxiv.org/abs/2612.07703v1)<br>⚠️ Standalone code, frozen splits and prediction assets were not verified; abstract-level scope checked, no numerical replay. Counted as one evaluation resource, not a new model or corpus |
 | GeneBlind / Inter-Model Semantic Hub | 2026.11 / 2026.12 | Paper-described five-option gene QA evaluation of frozen Evo 2 representations mapped into four frozen language models: 7,208 held-out questions, shuffled/identity/retrieval controls and homology analyses. Primarily tests gene-identity transfer into existing language-model knowledge, not general sequence-level reasoning. | Gene coding sequences; encoder-dependent | 📄 [Revised paper and appendices](https://arxiv.org/html/2611.05401v2)<br>⚠️ Code, split manifests and per-item scores are promised with the final version; a public replay bundle and the claimed checksummed plugs were not located. Single frozen test run; exploratory non-human/mutation checks are separate. No new pretrained model or pretraining corpus |
 | AlphaGenome 2 neurodegenerative-locus pre-specified evaluation | 2026.12 | Five-stage independent evaluation across fine-mapped Parkinson's disease, Alzheimer's disease and related dementias, and dementia with Lewy bodies loci: matched-null disruption, cortical and substantia nigra cell-state conditioning, positive controls, within-locus MPRA discrimination and effect-direction replication | Variant-level scoring over credible sets and MPRA assays; exact sequence windows and per-stage row counts were not available from the accessible abstract | 📄 [CC BY 4.0 preprint](https://doi.org/10.64898/2026.12.03.771044)<br>📋 [Official bioRxiv abstract metadata](https://api.biorxiv.org/details/biorxiv/10.64898/2026.12.03.771044)<br>⚠️ The abstract reports weak overall disruption/ranking evidence but stronger direction agreement among top-scoring variants, including an independent MAPT neuronal MPRA. No code, frozen variant table, per-example predictions, repository, Zenodo/Figshare deposit or Hugging Face asset was located. Full-text access was blocked on this host; numerical claims were not replayed. |
